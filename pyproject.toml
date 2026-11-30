@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pingyuan"
+version = "1.000"
+description = "平远宋 (Pingyuan Serif) — Source Han Serif squashed vertically into a wide, low Song/Mincho family"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [                 # enough to build fonts
+    "fonttools>=4.55",
+    "numpy",
+    'tomli; python_version < "3.11"',
+]
+
+[project.optional-dependencies]
+post = [
+    "psautohint",
+    "afdko",
+    "cffsubr",
+    "brotli",                    # woff2
+]
+qa = [                           # checks, comparison images, tests
+    "pillow",
+    "scipy",
+    "freetype-py",
+    "uharfbuzz",
+    "opentype-sanitizer",
+    "fontbakery",                # tests/test_fontbakery.py
+    "pytest",
+]
+specimen = [
+    "playwright",
+]
+
+[project.scripts]
+pingyuan = "pingyuan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pingyuan*"]
+
+[tool.setuptools.package-data]
+pingyuan = ["specimen.html"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["output", "build"]
+
+[tool.ruff.lint]
+# real errors only: syntax, undefined / unused names, bad env-var defaults
+select = ["E9", "F", "PLW1508"]

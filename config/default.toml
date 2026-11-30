@@ -1,0 +1,53 @@
+# Pingyuan Serif 参数
+# 写成两个数的参数是 [ExtraLight 端, Heavy 端]，中间字重按思源宋体的字重曲线（avar）插值。
+# 小节内的键名会自动加上小节名前缀：[zhonggong] 里的 kana 就是 zhonggong_kana，
+# 命令行可写 --set zhonggong.kana=0.5 或 --set zhonggong_kana=0.5。
+
+[shape]
+squash = 0.80                  # 纵向压缩比例
+squash_center = 0.0            # 压缩中心（y 坐标，0 = 基线）
+em_box = [-120.0, 880.0]       # 源字体字身框（下, 上）；中宫放大以其中心为中心，贴着它的角不倒圆（制表符无缝拼接）
+face_width = 1.00              # 汉字、假名、谚文字面横向放大（1.03 = 加宽 3%）
+latin_spacing = 0.9            # 比例宽度西文的侧边距、字偶距、空格宽度（1 = 不变）
+latin_width = 0.95             # 比例宽度西文横向缩放，竖画粗细不变（1 = 不变）
+
+[zhonggong]                    # 中宫放大
+x = [0.15, 0.045]              # 横向强度
+y = [0.09, 0.027]              # 纵向强度
+radius = 470.0                 # 作用半径
+kana = 0.75                    # 假名的强度，相对汉字（0 = 不放大，0.5 = 一半）
+hangul = 0.25                  # 谚文的强度，相对汉字（偏离字中心的 ㅇ 放大后左右粗细不均，1 时右边厚 16%）
+
+[strokes]
+hstem_thickness = [1.05, 0.95]           # 横画粗细，相对原版（汉字、假名、谚文、全角标点）
+max_stem = [90.0, 180.0]                 # 认作横画的最大厚度（每个字重各自识别）
+min_gap_ratio = 0.6                      # 笔画间空隙最多压到原来的比例
+curve_compensation = [0.15, 0.0]         # 撇捺、曲线的粗细补偿上限；越接近水平补得越多（0 = 不补）
+latin_curve_compensation = [0.25, 0.25]  # 同上，拉丁、希腊、西里尔字母（含全角）
+kana_curve_compensation = [0.15, 0.0]    # 同上，假名
+hangul_curve_compensation = [0.15, 0.0]  # 同上，谚文
+
+[round]                        # 圆角
+corners = true
+tip = [14.0, 24.0]             # 尖角半径（鳞、撇头）
+corner = [4.0, 7.0]            # 方角半径
+scope = "all"                  # cjk = 只处理汉字、假名、谚文；all = 所有字形
+scale_other = 0.7              # 非汉字字形的半径系数
+split_extrema = 0.0            # 曲线中段的极值超出两端多少单位就在那里切开补点（0 = 不切；实测 1.0 字体大 7.5%，hint 看不出好坏）
+
+[rigid]                        # 不压扁的部分
+scale = 0.9                    # 。、，：；・ 等点状标点整体缩放到此倍数
+anchor = "edge"                # 点状标点定位：edge = 靠下/靠上的按外侧边缘，居中的按中心；center = 都按中心
+rings = true                   # 半浊音圈、℃ 的圈等小圆圈保持正圆
+ring_anchor = "inner"          # 假名半浊音圈定位：inner = 朝字中心的一边按压扁规则；outer = 外侧一边（圈顶不高出压扁位置）；center = 圈心
+ring_scale = 0.8               # 假名半浊音圈整体缩放
+latin_ring_scale = [1.0, 0.9]  # Å å Ů ů ˚ 的圈：[横向, 纵向] 缩放
+symbol_scale = 0.85            # ○ ■ ① 等符号以字身中心等比缩放
+
+[font]
+vertical_advance = 0.85        # 竖排字高
+line_metrics = 0.80            # 行高、基线等
+chws = true                    # 由 halt / vhal 生成 chws / vchw（连续标点挤压）
+family = "Pingyuan Serif"      # 英文家族名，后面自动加地区代码；去掉空格即 PostScript 名前缀
+local_names = { SC = "平远宋", TC = "平遠宋", HK = "平遠宋", JP = "平遠明朝", KR = "평원명조" }
+version = "1.000"
